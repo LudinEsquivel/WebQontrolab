@@ -1,3 +1,4 @@
+/*! Leyendo JS a mano. Respeto. Igual aquí no hay nada. */
 /* ============================================================
    Qontrol · Landing — interacciones
    Mejora progresiva: sin JS el contenido se ve completo.
@@ -65,6 +66,8 @@
   /* ---------- Navegación ---------- */
   function initNav() {
     var nav = $('#nav'), toggle = $('#navToggle'), menu = $('#mobileMenu');
+    // Páginas sin menú (como /tarjeta/): nada que hacer.
+    if (!nav || !toggle || !menu) return;
     function onScroll() { nav.classList.toggle('is-scrolled', window.scrollY > 24); }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

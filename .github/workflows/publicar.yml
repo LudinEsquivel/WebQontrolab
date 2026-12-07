@@ -1,0 +1,58 @@
+# Construye dist/ (sin comentarios, sin sourcemaps, sin console.log) y lo deja en la rama `deploy`.
+# Hostinger debe desplegar desde `deploy`, no desde `main`.
+# En un PR solo construye y revisa, no publica nada.
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+
+      - name: Subir dist/ a la rama deploy
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC_SHA="$(git rev-parse --short HEAD)"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir out && cd out
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Se conserva el historial de deploy (sin force push) para que el git pull de Hostinger funcione.
+          if git fetch -q --depth=1 origin deploy; then
+            git checkout -q -b deploy FETCH_HEAD
+            git rm -rq --ignore-unmatch .
+          else
+            git checkout -q --orphan deploy
+          fi
+          cp -a ../dist/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
+          git commit -q -m "Publicar ${SRC_SHA}"
+          git push -q origin deploy
