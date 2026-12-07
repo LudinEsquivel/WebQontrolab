@@ -283,8 +283,8 @@ main>section{padding:0 var(--gutter)}
 .area__copy h3{font-size:clamp(32px,3.2vw,44px);line-height:1.05}
 .area__copy p{font-size:17px}
 .area__copy .btn{justify-self:start}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.tags li{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--body);background:var(--surface)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line)}
+.tags li{font-size:14px;color:var(--body)}
 
 .card{width:min(100%,440px);background:var(--ui-surface);border-radius:14px;padding:18px;color:var(--ui-ink);font-size:13px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
 .card__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
@@ -329,8 +329,8 @@ main>section{padding:0 var(--gutter)}
 
 /* ---------- Módulos ---------- */
 .modules{padding-top:var(--section)!important}
-.tile{position:relative;display:grid;gap:6px;align-content:start;min-height:120px;padding:20px 22px;border:0;border-radius:var(--radius-tile);background:var(--surface);text-align:left;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .45s var(--ease)}
-.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,16,35,.08)}
+.tile{position:relative;display:grid;gap:6px;align-content:start;min-height:120px;padding:20px 22px;border:0;border-radius:var(--radius-tile);background:var(--surface);text-align:left;cursor:pointer;transition:box-shadow .2s var(--ease),background .45s var(--ease)}
+.tile:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 :root[data-theme="dark"] .tile:hover{box-shadow:0 0 0 1px var(--line)}
 .tile small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .tile strong{font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.15;letter-spacing:-.025em;padding-right:22px;color:var(--ink)}
@@ -338,7 +338,7 @@ main>section{padding:0 var(--gutter)}
 
 /* Hoja de detalle */
 .sheet{width:min(560px,calc(100% - 32px));border:0;border-radius:18px;padding:36px;background:var(--surface);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.3),0 0 0 1px var(--line)}
-.sheet::backdrop{background:rgba(9,9,10,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet::backdrop{background:rgba(9,9,10,.55)}
 .sheet[open]{animation:sheetIn .45s var(--ease-out)}
 @keyframes sheetIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .sheet small{font-size:14px;color:var(--muted-text)}
@@ -432,22 +432,11 @@ main>section{padding:0 var(--gutter)}
 .checklist li::after{content:"";position:absolute;left:8px;top:20px;width:5px;height:9px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .impl__time{font-size:14.5px;line-height:1.55}
 .impl__aside .btn{justify-self:start}
-.impl__steps{position:relative;list-style:none;margin:0;padding:0 0 0 56px;display:grid}
-.impl__steps li{position:relative;padding:28px 0 36px;border-top:1px solid var(--line)}
+.impl__steps{list-style:none;margin:0;padding:0;display:grid}
+.impl__steps li{display:grid;gap:10px;padding:28px 0 32px;border-top:1px solid var(--line)}
 .impl__steps li:first-of-type{border-top:0;padding-top:0}
-.impl__n{position:absolute;z-index:1;left:-56px;top:24px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:600;color:var(--muted-text);font-variant-numeric:tabular-nums;transition:background .4s var(--ease),color .4s,box-shadow .4s}
-.impl__steps li:first-of-type .impl__n{top:-4px}
-.impl__steps li>div{display:grid;gap:10px}
-.impl__steps h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;color:var(--muted-text);transition:color .4s}
-.impl__steps p{max-width:52ch;color:var(--muted-text);transition:color .4s}
-.impl__steps li.is-on h3{color:var(--ink)}
-.impl__steps li.is-on p{color:var(--body)}
-.impl__steps li.is-on .impl__n{background:var(--accent);color:var(--on-accent);box-shadow:none}
-.impl__steps::before,.impl__steps::after{content:"";position:absolute;left:16px;top:6px;bottom:40px;width:2px;border-radius:2px}
-.impl__steps::before{background:var(--line)}
-.impl__steps::after{background:var(--accent);transform:scaleY(var(--p,0));transform-origin:top}
-.impl__steps:not(.is-live) li h3{color:var(--ink)}
-.impl__steps:not(.is-live) li p{color:var(--body)}
+.impl__steps h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+.impl__steps p{max-width:52ch}
 
 /* ---------- Soluciones (cuatro productos) ---------- */
 .pw{font-family:var(--font-display);font-weight:400;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
@@ -466,7 +455,7 @@ main>section{padding:0 var(--gutter)}
 .tabs button[aria-selected="true"] b{color:var(--brand-b)}
 
 /* QontroLab Edge: variante sin internet */
-.edge{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(22px,2.6vw,32px) clamp(22px,3vw,40px);border-radius:var(--radius-tile);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:background .45s var(--ease)}
+.edge{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;padding:28px 0 0;border-top:1px solid var(--line)}
 .edge__copy{display:grid;gap:8px;max-width:760px}
 .edge__copy small{font-size:14px;color:var(--muted-text)}
 .edge__copy .pw{font-size:clamp(26px,2.4vw,32px);line-height:1.1}
@@ -601,16 +590,12 @@ main>section{padding:0 var(--gutter)}
   .impl__body{grid-template-columns:1fr;gap:32px}
   .impl__aside{position:static;gap:16px}
   .impl__aside .btn{justify-self:stretch;justify-content:center}
-  .impl__steps{padding-left:48px}
   .impl__steps li{padding:16px 0 18px}
-  .impl__steps li>div{gap:6px}
   .impl__steps h3{font-size:21px}
   .impl__steps p{font-size:15.5px;line-height:1.5}
   .checklist li{padding:10px 0 10px 32px;font-size:15px}
   .checklist li::before{top:12px}
   .checklist li::after{top:16px}
-  .impl__n{left:-48px;top:12px}
-  .impl__steps::before,.impl__steps::after{left:15px;bottom:24px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -653,7 +638,7 @@ main>section{padding:0 var(--gutter)}
 
 /* Tarjetas clínicas sobre el globo */
 .hero__media{overflow:visible}
-.float{position:absolute;z-index:2;width:262px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 24px 60px rgba(10,60,120,.14),0 0 0 1px var(--line);font-size:12.5px;color:var(--ink);pointer-events:none}
+.float{position:absolute;z-index:2;width:262px;padding:14px 16px;border-radius:14px;background:var(--surface);box-shadow:0 24px 60px rgba(10,60,120,.14),0 0 0 1px var(--line);font-size:12.5px;color:var(--ink);pointer-events:none}
 :root[data-theme="dark"] .float{box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px var(--line)}
 .float--a{left:2%;top:9%}
 .float--b{right:0;bottom:15%;width:262px}
