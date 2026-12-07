@@ -38,7 +38,7 @@
       root.dataset.theme = theme;
       var dark = theme === 'dark';
       btn.setAttribute('aria-pressed', String(dark));
-      if (meta) meta.setAttribute('content', dark ? '#09090A' : '#F5F9FC');
+      if (meta) meta.setAttribute('content', dark ? '#0E0F11' : '#FFFFFF');
       readPalette();
       document.dispatchEvent(new CustomEvent('qontrol:theme'));
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switching'); }); });
@@ -87,7 +87,7 @@
         links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['soluciones', 'beneficios', 'modulos', 'implementacion', 'preguntas'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['soluciones', 'dia', 'beneficios', 'modulos', 'implementacion', 'preguntas'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   /* ---------- Utilidades de canvas ---------- */
@@ -597,7 +597,7 @@
     var all = $$('.system', box);
     var EASE = 'cubic-bezier(.22,1,.36,1)';
 
-    // Apertura suave: el panel crece con fundido y las tarjetas aparecen en cascada.
+    // Apertura: el panel crece; el contenido no entra en cascada.
     function animateOpen(d, done) {
       if (d.open) { if (done) done(); return; }
       d.open = true;
@@ -607,10 +607,6 @@
       body.style.overflow = 'hidden';
       var a = body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 720, easing: EASE });
       a.onfinish = a.oncancel = function () { body.style.overflow = ''; if (done) done(); };
-      $$('.tile, .chip-mod, .chip-link, .system__lead, .system__also > span', body).forEach(function (el, i) {
-        el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 560, delay: 140 + i * 45, easing: EASE, fill: 'backwards' });
-      });
     }
     function animateClose(d) {
       if (!d.open) return;
@@ -627,31 +623,6 @@
         d.open ? animateClose(d) : animateOpen(d);
       });
     });
-
-    // Al bajar, los sistemas se abren de uno en uno y en orden: primero QontrolHosp, luego
-    // QontroLab, QontrolClinic y QontrolFarm. El siguiente espera a que el anterior termine de
-    // abrirse y a que su título llegue a la parte baja de la pantalla. Nunca se cierran solos,
-    // así lo que estás leyendo no salta.
-    var busy = false, ticking = false;
-    function inZone(d) { var r = d.getBoundingClientRect(); return r.top < window.innerHeight * 0.72 && r.bottom > 0; }
-    function advance() {
-      ticking = false;
-      if (busy) return;
-      for (var i = 0; i < all.length; i++) {
-        var d = all[i];
-        if (d.dataset.touched) continue;
-        if (inZone(d)) {
-          d.dataset.touched = '1';
-          busy = true;
-          animateOpen(d, function () { busy = false; setTimeout(advance, 160); });
-        }
-        return;
-      }
-      window.removeEventListener('scroll', onScroll);
-    }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(advance); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    advance();
 
     function openSystem(k, scroll) {
       var t = $('#sys-' + k);
@@ -773,7 +744,7 @@
 
   function boot() {
     // Primero lo que hace visible el contenido; cada parte aislada para que un fallo no apague las demás.
-    [initTheme, initNav, initPulse, initMonitor, initTabs, initNetwork, initModules, initCalc].forEach(function (init) {
+    [initTheme, initNav, initTabs, initModules, initCalc].forEach(function (init) {
       try { init(); } catch (e) { if (window.console) console.error(e); }
     });
   }
