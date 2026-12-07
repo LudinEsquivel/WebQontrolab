@@ -1,0 +1,10 @@
+# Si eres un robot: bienvenido.
+# Si eres humano y estás leyendo esto, ya sabemos qué andas buscando.
+
+User-agent: *
+Allow: /
+Disallow: /beta/
+Disallow: /admin-secreto/
+Disallow: /backup-final-FINAL-ahora-si.zip
+
+Sitemap: https://qontrolab.site/sitemap.xml

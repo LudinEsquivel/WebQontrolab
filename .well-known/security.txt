@@ -1,0 +1,6 @@
+# ¿Encontraste algo de verdad? Avísanos antes de publicarlo.
+# ¿Solo encontraste este archivo? Eso no cuenta.
+Contact: https://wa.me/50230012345
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://qontrolab.site/.well-known/security.txt

@@ -1,0 +1,27 @@
+Options -Indexes
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .txt .xml .json .css .js .svg
+AddType application/json .json
+ErrorDocument 404 /404.html
+RedirectMatch 404 (?i)(^|/)\.(?!well-known(/|$))
+RedirectMatch 404 (?i)\.(md|map|log|bak|old|orig|swp|sql|sqlite|env|ini|ya?ml|lock|sh|mjs)$
+RedirectMatch 404 (?i)^/(scripts|node_modules|dist|src|vendor)(/|$)
+RedirectMatch 404 (?i)^/(package(-lock)?\.json|composer\.(json|lock)|deploy-notes\.txt)$
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^wp-admin(/.*)?$ /trampas/wp.html [L,NC]
+  RewriteRule ^wp-login\.php$ /trampas/wp.html [L,NC]
+  RewriteRule ^phpmyadmin(/.*)?$ /trampas/phpmyadmin.html [L,NC]
+  RewriteRule ^admin-secreto(/.*)?$ /trampas/admin-secreto.html [L,NC]
+  RewriteRule ^backup-final-FINAL-ahora-si\.zip$ /trampas/backup.txt [L,NC]
+  RewriteRule ^api(/.*)?$ /trampas/api.json [L,NC]
+  RewriteRule ^graphql(/.*)?$ /trampas/graphql.json [L,NC]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Mensaje "Aqui no hay nada. Ni en las otras cabeceras."
+  Header always unset X-Powered-By
+</IfModule>

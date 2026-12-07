@@ -1,0 +1,8 @@
+/* EQUIPO */
+Qontrol
+Software para hospitales, laboratorios clínicos, clínicas y farmacias.
+Hecho en Guatemala.
+Contacto: https://wa.me/50230012345
+
+/* NOTA */
+Si llegaste hasta aquí leyendo archivos .txt, eres de los nuestros.
