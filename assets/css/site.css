@@ -100,7 +100,13 @@ main>section,.footer{max-width:var(--max);margin:0 auto;padding-left:var(--g);pa
 
 /* ---------- Inicio ---------- */
 .hero{padding-top:clamp(64px,11vw,168px)!important;padding-bottom:var(--sec)!important}
-.hero h1{font-size:clamp(44px,7vw,108px);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
+.hero h1{font-size:clamp(44px,6.4vw,100px);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
+.hero__top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px var(--g);align-items:stretch}
+.art{position:relative;min-height:240px}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art--hero{min-height:400px;align-self:center}
+.art--mo{grid-column:1/-1;grid-row:3;height:340px;margin-top:clamp(24px,3vw,40px)}
+.art--account{height:300px}
 .hero__foot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px var(--g);margin-top:clamp(48px,7vw,96px);padding-top:28px;border-top:1px solid var(--rule-strong)}
 .hero__lead{font-size:clamp(18px,1.4vw,21px);max-width:46ch}
 .hero__side{display:grid;gap:28px;align-content:start}
@@ -256,8 +262,9 @@ main>section,.footer{max-width:var(--max);margin:0 auto;padding-left:var(--g);pa
   .nav__actions{display:none}
   .theme{margin-left:auto}
   .nav__toggle{display:flex}
-  .hero__foot,.sec__head,.mo,.mo--right,.calc,.impl,.footer__top{grid-template-columns:1fr}
+  .hero__top,.hero__foot,.sec__head,.mo,.mo--right,.calc,.impl,.footer__top{grid-template-columns:1fr}
   .mo--right h2,.mo--right .mo__body{grid-column:1;grid-row:auto}
+  .art--mo{grid-row:auto}
   .sec__head{padding-bottom:28px}
   .day li{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:18px 0}
   .day li p{grid-column:2}

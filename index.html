@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261207-c">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261207-e">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -89,7 +89,10 @@
   <main id="contenido">
     <!-- Inicio -->
     <section class="hero" id="top">
-      <h1>El paciente llega una vez. Lo demás ya está conectado.</h1>
+      <div class="hero__top">
+        <h1>El paciente llega una vez. Lo demás ya está conectado.</h1>
+        <div class="art art--hero" aria-hidden="true"><canvas data-art="name"></canvas></div>
+      </div>
       <div class="hero__foot">
         <p class="hero__lead">Qontrol es el sistema para hospitales, sanatorios, laboratorios clínicos, clínicas y farmacias. Recepción, laboratorio, farmacia y caja trabajan sobre los mismos datos, así nadie vuelve a escribir lo que otro ya registró.</p>
         <div class="hero__side">
@@ -111,6 +114,7 @@
           <p>Lo que el paciente usó durante su internamiento ya está en su cuenta: los exámenes de laboratorio, los Rayos X y los ultrasonidos. Nadie junta papeles al final; caja cobra y factura en el momento.</p>
           <p class="mo__by"><span class="pw">Qontrol<b>Hosp</b></span> para hospitales y sanatorios. <a class="link" href="#modulos" data-filter-link="hosp">Qué incluye</a></p>
         </div>
+        <div class="art art--mo art--account" aria-hidden="true"><canvas data-art="account"></canvas></div>
       </article>
 
       <article class="mo mo--right" id="lab">
@@ -120,6 +124,7 @@
           <p>El analizador lo entrega, tu química lo revisa y lo valida, y el informe sale con tu logo y tus valores de referencia. El paciente y su médico lo consultan desde su portal, sin llamar para preguntar si ya está.</p>
           <p class="mo__by"><span class="pw">Qontro<b>Lab</b></span> para laboratorios clínicos. <a class="link" href="#modulos" data-filter-link="lab">Qué incluye</a></p>
         </div>
+        <div class="art art--mo" aria-hidden="true"><canvas data-art="lab"></canvas></div>
       </article>
 
       <article class="mo" id="clinica">
@@ -311,6 +316,6 @@
     <a class="btn" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20una%20demo%20de%20Qontrol" target="_blank" rel="noreferrer">Ver este módulo en una demostración</a>
   </dialog>
 
-  <script src="assets/js/site.js?v=20261207-c"></script>
+  <script src="assets/js/site.js?v=20261207-e"></script>
 </body>
 </html>

@@ -771,9 +771,190 @@
     i = 2; start();
   }
 
+  /* ---------- Animaciones de cada sección ----------
+     Cada una cuenta lo mismo que su texto, con datos que se mueven solos:
+     name: el nombre se escribe una vez y llega a cada documento.
+     account: cada estudio del internamiento cae solo en la cuenta.
+     lab: cada valor viaja del analizador al informe.
+     Solo corren en pantalla; con «reducir movimiento» queda el cuadro final. */
+  function initArt() {
+    var cvs = document.querySelectorAll('canvas[data-art]');
+    if (!cvs.length) return;
+    var C = {};
+    function readColors() {
+      var s = getComputedStyle(document.documentElement);
+      ['paper', 'ink', 'muted', 'rule', 'blue'].forEach(function (k) { C[k] = s.getPropertyValue('--' + k).trim(); });
+    }
+    function rgba(hex, a) {
+      var h = hex.replace('#', '');
+      if (h.length === 3) h = h.replace(/(.)/g, '$1$1');
+      var n = parseInt(h, 16);
+      return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    function ease(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function mono(c, size, weight) { c.font = (weight || 400) + ' ' + size + 'px "IBM Plex Mono", ui-monospace, monospace'; }
+    function sans(c, size) { c.font = '400 ' + size + 'px "IBM Plex Sans", system-ui, sans-serif'; }
+    function typed(str, n) { return str.slice(0, Math.max(0, Math.min(str.length, Math.floor(n)))); }
+    function fadeOut(s, lt, T) {
+      if (lt > T - 1) { s.c.fillStyle = rgba(C.paper, Math.min(1, lt - (T - 1))); s.c.fillRect(0, 0, s.w, s.h); }
+    }
+    readColors();
+
+    var NAME = 'María López Ramírez';
+    var DOCS = [['07:35', 'Orden de laboratorio'], ['09:15', 'Estudio de Rayos X'], ['11:20', 'Receta'], ['11:40', 'Factura FEL']];
+    var STAYS = [[0.35, 'Laboratorio', 'Hemograma completo'], [0.62, 'Rayos X', 'Tórax PA'], [1.4, 'Ultrasonido', 'Abdominal'], [1.75, 'Laboratorio', 'Química sanguínea'], [2.3, 'Laboratorio', 'Cultivo de orina']];
+    var VALUES = [['HGB', '14.2', 'g/dL'], ['GLU', '92', 'mg/dL'], ['COL', '188', 'mg/dL'], ['TRIG', '212', 'mg/dL'], ['HDL', '48', 'mg/dL'], ['CREA', '0.9', 'mg/dL']];
+
+    var SCENES = {
+      name: { T: 17, still: 15.5, draw: function (s, t, still) {
+        var c = s.c, w = s.w, h = s.h, T = this.T, lt = still ? this.still : t % T;
+        c.clearRect(0, 0, w, h);
+        var wide = w >= 620, lx = 1, fw = wide ? Math.min(420, w * 0.44) : w - 2, top = 22, fh = 56;
+        mono(c, 12); c.fillStyle = C.muted; c.textAlign = 'left'; c.fillText('RECEPCIÓN', lx, top - 8);
+        c.strokeStyle = C.ink; c.lineWidth = 1; c.strokeRect(lx + 0.5, top + 0.5, fw - 1, fh);
+        mono(c, 11); c.fillText('Nombre del paciente', lx + 14, top + 19);
+        var speed = 10, typedAt = NAME.length / speed, n = typed(NAME, lt * speed);
+        sans(c, 18); c.fillStyle = C.ink; c.fillText(n, lx + 14, top + 43);
+        if (n.length < NAME.length && Math.floor(t * 2.5) % 2 === 0) c.fillRect(lx + 15 + c.measureText(n).width, top + 29, 1.5, 18);
+
+        var bx = lx + 14, row = wide ? 46 : 52, y0 = top + fh + (wide ? 38 : 34), nameX = wide ? bx + 250 : bx + 26;
+        DOCS.forEach(function (d, i) {
+          var st = typedAt + 0.5 + i * 1.3, y = y0 + row * i, from = i === 0 ? top + fh : y0 + row * (i - 1);
+          var down = ease((lt - st) / 0.45), slide = ease((lt - st - 0.45) / 0.7);
+          var ly = wide ? y : y - 9, ny = wide ? y : y + 12;
+          mono(c, 12); c.fillStyle = slide > 0 ? C.muted : rgba(C.muted, 0.45);
+          c.fillText(d[0], bx + 26, ly + 4);
+          sans(c, 15); c.fillText(d[1], bx + (wide ? 86 : 76), ly + 5);
+          if (down <= 0) return;
+          c.strokeStyle = C.blue; c.lineWidth = 1.2;
+          c.beginPath(); c.moveTo(bx, from); c.lineTo(bx, from + (y - from) * down); c.stroke();
+          if (down < 1) { c.fillStyle = C.blue; c.beginPath(); c.arc(bx, from + (y - from) * down, 3, 0, 7); c.fill(); return; }
+          c.fillStyle = C.blue; c.beginPath(); c.arc(bx, y, 3, 0, 7); c.fill();
+          c.beginPath(); c.moveTo(bx, y); c.lineTo(bx + 16, y); c.stroke();
+          if (slide <= 0) return;
+          var x = bx + 20 + (nameX - bx - 20) * slide;
+          if (slide < 1) { c.strokeStyle = C.blue; c.beginPath(); c.moveTo(bx + 16, ny - 4); c.lineTo(x - 6, ny - 4); c.stroke(); }
+          c.globalAlpha = slide; sans(c, 15); c.fillStyle = C.ink; c.fillText(NAME, x, ny + 5); c.globalAlpha = 1;
+        });
+
+        /* la cuenta: sin un sistema conectado vs con Qontrol */
+        var ct = typedAt + 0.5 + DOCS.length * 1.3 + 0.6, k = ease((lt - ct) / 0.8), cy = y0 + row * DOCS.length + 10;
+        if (k > 0) {
+          c.globalAlpha = k;
+          c.fillStyle = C.rule; c.fillRect(lx, cy - 18, w - 2, 1);
+          mono(c, 12); c.fillStyle = C.muted;
+          var a = 'Sin un sistema conectado: 4 veces';
+          c.fillText(a, lx, cy + 4);
+          var strike = ease((lt - ct - 0.7) / 0.5);
+          if (strike > 0) { c.fillStyle = C.muted; c.fillRect(lx, cy, c.measureText(a).width * strike, 1.2); }
+          var b = ease((lt - ct - 1.1) / 0.6);
+          if (b > 0) {
+            c.globalAlpha = k * b;
+            var by = wide ? cy + 4 : cy + 26, bxx = wide ? Math.max(lx + c.measureText(a).width + 40, w * 0.55) : lx;
+            mono(c, 12); c.fillStyle = C.ink; c.fillText('Con Qontrol:', bxx, by);
+            var tw = c.measureText('Con Qontrol: ').width;
+            mono(c, 15, 500); c.fillStyle = C.blue; c.fillText('1 vez', bxx + tw, by + 1);
+          }
+          c.globalAlpha = 1;
+        }
+        if (!still) fadeOut(s, lt, T);
+      } },
+
+      account: { T: 16, still: 15, draw: function (s, t, still) {
+        var c = s.c, w = s.w, h = s.h, T = this.T, lt = still ? this.still : t % T;
+        c.clearRect(0, 0, w, h);
+        var nar = w < 600, lx = 1, rw = w - 2, dur = 10, day = Math.min(3, Math.max(0, (lt - 0.5) / dur * 3));
+        var ty = 34;
+        c.strokeStyle = C.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(lx, ty); c.lineTo(lx + rw, ty); c.stroke();
+        mono(c, 12); c.textAlign = 'left';
+        for (var d = 0; d < 3; d++) { var x = lx + rw * d / 3; c.fillStyle = C.muted; c.fillText('Día ' + (d + 1), x + 4, ty - 8); c.fillStyle = C.rule; c.fillRect(x, ty - 4, 1, 8); }
+        c.fillStyle = C.muted; c.textAlign = 'right'; c.fillText('Alta', lx + rw, ty - 8); c.textAlign = 'left';
+        c.strokeStyle = C.blue; c.lineWidth = 2; c.beginPath(); c.moveTo(lx, ty); c.lineTo(lx + rw * day / 3, ty); c.stroke();
+        STAYS.forEach(function (e) { c.fillStyle = day >= e[0] ? C.blue : C.rule; c.beginPath(); c.arc(lx + rw * e[0] / 3, ty, 3, 0, 7); c.fill(); });
+        c.fillStyle = C.blue; c.beginPath(); c.arc(lx + rw * day / 3, ty, 4.5, 0, 7); c.fill();
+        var by = ty + 42, row = nar ? 30 : 36;
+        mono(c, 12); c.fillStyle = C.muted; c.fillText('CUENTA, HABITACIÓN 204', lx, by);
+        STAYS.forEach(function (e, i) {
+          var k = ease((day - e[0]) * dur / 3 / 0.6); if (k <= 0) return;
+          var y = by + row * (i + 1) + 4, yy = y - (1 - k) * 14;
+          c.globalAlpha = k;
+          mono(c, 12); c.fillStyle = C.muted; c.fillText('Día ' + (Math.floor(e[0]) + 1), lx, yy);
+          sans(c, nar ? 14 : 16); c.fillStyle = C.ink; c.fillText(e[1] + (nar ? '' : ', ' + e[2]), lx + (nar ? 52 : 72), yy);
+          mono(c, 12); c.fillStyle = C.blue; c.textAlign = 'right'; c.fillText(nar ? '✓' : '✓ cargado solo', lx + rw, yy); c.textAlign = 'left';
+          c.globalAlpha = 1; c.fillStyle = C.rule; c.fillRect(lx, y + row * 0.38, rw, 1);
+        });
+        if (day >= 3) {
+          var k2 = ease((lt - 0.5 - dur) / 0.8), y = by + row * (STAYS.length + 1) + 22;
+          c.globalAlpha = k2; c.fillStyle = C.ink; c.fillRect(lx, y - row * 0.62, rw, 1.5);
+          sans(c, nar ? 15 : 17); c.fillText('Alta: cuenta cerrada', lx, y + 8);
+          mono(c, 12); c.fillStyle = C.blue; c.textAlign = 'right'; c.fillText(nar ? '✓ FEL' : '✓ factura FEL emitida', lx + rw, y + 8); c.textAlign = 'left';
+          c.globalAlpha = 1;
+        }
+        if (!still) fadeOut(s, lt, T);
+      } },
+
+      lab: { T: 16, still: 14.5, draw: function (s, t, still) {
+        var c = s.c, w = s.w, h = s.h, T = this.T, lt = still ? this.still : t % T;
+        c.clearRect(0, 0, w, h);
+        var nar = w < 600, lx = 1, srcW = nar ? w * 0.38 : w * 0.24, rx = nar ? w * 0.5 : w * 0.6, cw = nar ? w * 0.5 - 14 : w * 0.38, top = 40, row = nar ? 32 : 38;
+        mono(c, 12); c.fillStyle = C.muted; c.textAlign = 'left';
+        c.fillText('ANALIZADOR', lx, top - 18); c.fillText(nar ? 'INFORME' : 'INFORME DEL PACIENTE', rx, top - 18);
+        if (!nar) { c.textAlign = 'center'; c.fillText('sin teclear', (lx + srcW + rx) / 2, top - 18); c.textAlign = 'left'; }
+        c.strokeStyle = C.rule; c.lineWidth = 1; c.strokeRect(rx - 12.5, top - 6.5, cw + 24, row * VALUES.length + row * 1.6);
+        VALUES.forEach(function (v, i) {
+          var y = top + row * i + row * 0.65, st = 0.8 + i * 1.5, e = still ? 1 : ease((lt - st) / 1.1);
+          mono(c, nar ? 12 : 14); c.fillStyle = e > 0 ? rgba(C.ink, 0.25) : C.ink;
+          c.fillText(v[0], lx, y); c.textAlign = 'right'; c.fillText(v[1] + ' ' + v[2], lx + srcW, y); c.textAlign = 'left';
+          if (e > 0 && e < 1) {
+            var x0 = lx + srcW + 10, xm = x0 + (rx - x0) * e;
+            c.strokeStyle = C.blue; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x0, y - 4); c.lineTo(xm, y - 4); c.stroke();
+            c.fillStyle = C.blue; c.beginPath(); c.arc(xm, y - 4, 3, 0, 7); c.fill();
+          }
+          if (e >= 1) { c.fillStyle = C.ink; c.fillText(v[0], rx, y); c.textAlign = 'right'; c.fillText(v[1] + ' ' + v[2], rx + cw, y); c.textAlign = 'left'; }
+        });
+        var ve = still ? 1 : ease((lt - (0.8 + VALUES.length * 1.5 + 0.8)) / 0.6);
+        if (ve > 0) { c.globalAlpha = ve; mono(c, 12); c.fillStyle = C.blue; c.fillText('✓ Validado 09:31', rx, top + row * VALUES.length + row * 0.95); c.globalAlpha = 1; }
+        if (!still) fadeOut(s, lt, T);
+      } }
+    };
+
+    var scenes = [];
+    Array.prototype.forEach.call(cvs, function (cv) {
+      var kind = SCENES[cv.getAttribute('data-art')], ctx = cv.getContext && cv.getContext('2d');
+      if (!kind || !ctx) return;
+      var s = { cv: cv, c: ctx, kind: kind, vis: false };
+      s.size = function () {
+        var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+        ctx.setTransform(d, 0, 0, d, 0, 0); s.w = r.width; s.h = r.height;
+        if (reduceMotion) kind.draw(s, 0, true);
+      };
+      s.size();
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { s.vis = en[0].isIntersecting; }).observe(cv);
+      else s.vis = true;
+      scenes.push(s);
+    });
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { scenes.forEach(function (s) { s.size(); }); }, 150); });
+    new MutationObserver(function () { readColors(); scenes.forEach(function (s) { s.size(); }); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scenes.forEach(function (s) { s.size(); }); });
+    if (reduceMotion) return;
+    (function loop(now) {
+      if (!document.hidden) {
+        scenes.forEach(function (s) {
+          if (!s.vis) return;
+          if (s.start == null) s.start = now;
+          s.kind.draw(s, (now - s.start) / 1000, false);
+        });
+      }
+      requestAnimationFrame(loop);
+    })(performance.now());
+  }
+
   function boot() {
     // Primero lo que hace visible el contenido; cada parte aislada para que un fallo no apague las demás.
-    [initTheme, initNav, initMoment, initModules, initCalc].forEach(function (init) {
+    [initTheme, initNav, initMoment, initArt, initModules, initCalc].forEach(function (init) {
       try { init(); } catch (e) { if (window.console) console.error(e); }
     });
   }
