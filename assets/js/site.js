@@ -38,7 +38,7 @@
       root.dataset.theme = theme;
       var dark = theme === 'dark';
       btn.setAttribute('aria-pressed', String(dark));
-      if (meta) meta.setAttribute('content', dark ? '#09090A' : '#F5F9FC');
+      if (meta) meta.setAttribute('content', dark ? '#0E0F11' : '#FFFFFF');
       readPalette();
       document.dispatchEvent(new CustomEvent('qontrol:theme'));
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switching'); }); });
@@ -87,52 +87,7 @@
         links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['soluciones', 'beneficios', 'modulos', 'implementacion', 'preguntas'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
-  }
-
-  /* ---------- Titular por palabras + revelado ---------- */
-  function initReveal() {
-    $$('[data-split]').forEach(function (el) {
-      var words = el.textContent.trim().split(/\s+/);
-      el.setAttribute('aria-label', el.textContent.trim());
-      el.innerHTML = words.map(function (w, i) {
-        return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span>';
-      }).join(' ');
-      setTimeout(function () { el.classList.add('is-in'); }, 60);
-    });
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    $$('.reveal').forEach(function (el) { io.observe(el); });
-
-    // Respaldo: si el observer no dispara (pestaña en segundo plano, capturas), nada queda oculto.
-    function failsafe() {
-      $$('.reveal:not(.is-in)').forEach(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) el.classList.add('is-in');
-      });
-    }
-    setTimeout(failsafe, 1600);
-    window.addEventListener('scroll', function () { clearTimeout(failsafe.t); failsafe.t = setTimeout(failsafe, 400); }, { passive: true });
-  }
-
-  /* ---------- Conteo de cifras ---------- */
-  function formatNumber(v, el) {
-    var s = el.dataset.format === 'comma' ? Math.round(v).toLocaleString('en-US') : String(Math.round(v));
-    return (el.dataset.prefix || '') + s + (el.dataset.suffix || '');
-  }
-  function countUp(el, dur) {
-    if (reduceMotion || el.dataset.counted) return;
-    el.dataset.counted = '1';
-    var target = parseFloat(el.dataset.count);
-    var start = performance.now();
-    (function tick(now) {
-      var t = clamp((now - start) / (dur || 1400), 0, 1);
-      el.textContent = formatNumber(target * (1 - Math.pow(1 - t, 4)), el);
-      if (t < 1) requestAnimationFrame(tick);
-    })(start);
+    ['momentos', 'dia', 'beneficios', 'modulos', 'implementacion', 'preguntas'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   /* ---------- Utilidades de canvas ---------- */
@@ -150,224 +105,9 @@
     io.observe(el);
   }
 
-  /* ---------- Partículas del hero: Q → tubos → corazón → cápsula ---------- */
-  var SHAPES = [
-    { label: 'Qontrol', draw: function (c, cx, cy, s, accent) {
-        c.lineCap = 'round';
-        c.lineWidth = s * 0.12;
-        c.strokeStyle = '#fff';
-        c.beginPath(); c.arc(cx - s * 0.03, cy - s * 0.04, s * 0.33, 0, Math.PI * 2); c.stroke();
-        c.strokeStyle = accent;
-        c.beginPath(); c.moveTo(cx + s * 0.16, cy + s * 0.15); c.lineTo(cx + s * 0.4, cy + s * 0.39); c.stroke();
-      } },
-    { label: 'QontrolHosp · hospitales y sanatorios', draw: function (c, cx, cy, s, accent) {
-        c.lineJoin = 'round'; c.lineCap = 'round';
-        var bw = s * 0.92, bh = s * 0.6, left = cx - bw / 2, top = cy - bh / 2 + s * 0.14;
-        c.strokeStyle = '#fff'; c.lineWidth = s * 0.035;
-        c.strokeRect(left, top, bw, bh);
-        c.beginPath(); c.moveTo(left - s * 0.06, top + bh); c.lineTo(left + bw + s * 0.06, top + bh); c.stroke();
-        c.fillStyle = '#fff';
-        [0.1, 0.27, 0.63, 0.8].forEach(function (fx) {
-          [0.16, 0.5].forEach(function (fy) { c.fillRect(left + bw * fx, top + bh * fy, s * 0.1, s * 0.09); });
-        });
-        c.strokeRect(cx - s * 0.08, top + bh - s * 0.22, s * 0.16, s * 0.22);
-        var cs = s * 0.26, t = cs * 0.34, ct = top - cs - s * 0.05;
-        c.fillStyle = accent;
-        c.fillRect(cx - t / 2, ct, t, cs);
-        c.fillRect(cx - cs / 2, ct + cs / 2 - t / 2, cs, t);
-      } },
-    { label: 'QontroLab · laboratorios', draw: function (c, cx, cy, s, accent) {
-        var levels = [0.5, 0.72, 0.38];
-        c.save(); c.translate(cx, cy); c.rotate(-0.08);
-        [-0.32, 0, 0.32].forEach(function (dx, i) {
-          var x = dx * s, w = s * 0.16, top = -s * 0.42, bottom = s * 0.36, r = w / 2;
-          var lt = bottom - (bottom - top) * levels[i];
-          c.fillStyle = accent;
-          c.beginPath(); c.moveTo(x - r, lt); c.lineTo(x - r, bottom - r); c.arc(x, bottom - r, r, Math.PI, 0, true); c.lineTo(x + r, lt); c.closePath(); c.fill();
-          c.strokeStyle = '#fff'; c.lineWidth = s * 0.03;
-          c.beginPath(); c.moveTo(x - r, top); c.lineTo(x - r, bottom - r); c.arc(x, bottom - r, r, Math.PI, 0, true); c.lineTo(x + r, top); c.stroke();
-          c.beginPath(); c.moveTo(x - r - s * 0.03, top); c.lineTo(x + r + s * 0.03, top); c.stroke();
-        });
-        c.lineWidth = s * 0.035;
-        c.beginPath(); c.moveTo(-s * 0.56, s * 0.08); c.lineTo(s * 0.56, s * 0.08); c.stroke();
-        c.restore();
-      } },
-    { label: 'QontrolClinic · clínicas', draw: function (c, cx, cy, s, accent) {
-        c.lineJoin = 'round'; c.lineCap = 'round';
-        c.strokeStyle = '#fff'; c.lineWidth = s * 0.06;
-        c.beginPath();
-        c.moveTo(cx, cy + s * 0.36);
-        c.bezierCurveTo(cx - s * 0.78, cy - s * 0.12, cx - s * 0.36, cy - s * 0.66, cx, cy - s * 0.26);
-        c.bezierCurveTo(cx + s * 0.36, cy - s * 0.66, cx + s * 0.78, cy - s * 0.12, cx, cy + s * 0.36);
-        c.stroke();
-        c.strokeStyle = accent; c.lineWidth = s * 0.045;
-        var y = cy - s * 0.02;
-        c.beginPath();
-        c.moveTo(cx - s * 0.82, y); c.lineTo(cx - s * 0.24, y); c.lineTo(cx - s * 0.14, y - s * 0.26);
-        c.lineTo(cx - s * 0.02, y + s * 0.24); c.lineTo(cx + s * 0.1, y - s * 0.12); c.lineTo(cx + s * 0.18, y);
-        c.lineTo(cx + s * 0.82, y);
-        c.stroke();
-      } },
-    { label: 'QontrolFarm · farmacias', draw: function (c, cx, cy, s, accent) {
-        c.save(); c.translate(cx, cy); c.rotate(-0.62);
-        var w = s * 1.02, h = s * 0.36, r = h / 2;
-        c.fillStyle = accent;
-        c.beginPath(); c.moveTo(0, -r); c.lineTo(-w / 2 + r, -r); c.arc(-w / 2 + r, 0, r, -Math.PI / 2, Math.PI / 2, true); c.lineTo(0, r); c.closePath(); c.fill();
-        c.strokeStyle = '#fff'; c.lineWidth = s * 0.04;
-        c.beginPath(); c.moveTo(0, -r); c.lineTo(w / 2 - r, -r); c.arc(w / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2); c.lineTo(0, r); c.stroke();
-        c.beginPath(); c.moveTo(0, -r); c.lineTo(0, r); c.stroke();
-        c.restore();
-        c.fillStyle = '#fff';
-        [[0.5, -0.36, 0.07], [0.62, -0.12, 0.05], [-0.56, 0.4, 0.06]].forEach(function (d) {
-          c.beginPath(); c.arc(cx + d[0] * s, cy + d[1] * s, d[2] * s, 0, Math.PI * 2); c.fill();
-        });
-      } }
-  ];
-
-  function sampleShape(shape, w, h, count) {
-    var off = document.createElement('canvas');
-    off.width = Math.round(w); off.height = Math.round(h);
-    if (!off.width || !off.height) return [];
-    var c = off.getContext('2d');
-    if (!c) return [];
-    shape.draw(c, w / 2, h * 0.47, Math.min(w, h) * 0.6, '#f00');
-    var ow = off.width, oh = off.height;
-    var data = c.getImageData(0, 0, ow, oh).data;
-    off.width = off.height = 0; // libera la memoria (Safari en iPhone tiene un límite)
-    var pts = [];
-    for (var y = 0; y < oh; y += 2) {
-      for (var x = 0; x < ow; x += 2) {
-        var i = (y * ow + x) * 4;
-        if (data[i + 3] > 140) pts.push({ x: x, y: y, accent: data[i + 1] < 120 });
-      }
-    }
-    for (var k = pts.length - 1; k > 0; k--) { var j = (Math.random() * (k + 1)) | 0; var t = pts[k]; pts[k] = pts[j]; pts[j] = t; }
-    var out = [];
-    if (!pts.length) return out;
-    for (var n = 0; n < count; n++) {
-      var p = pts[n % pts.length];
-      out.push({ x: p.x + (Math.random() - 0.5) * 1.6, y: p.y + (Math.random() - 0.5) * 1.6, accent: p.accent });
-    }
-    return out;
-  }
-
-  function initHeroParticles() {
-    var canvas = $('#heroParticles');
-    if (!canvas) return;
-    var label = $('#shapeLabel'), index = $('#shapeIndex');
-    var ctx, w, h, dpr = 1, targets = [], particles = [], free = [];
-    var shapeAt = 0, running = false, raf = 0, lastSwitch = 0;
-    var mouse = { x: -9999, y: -9999 };
-    var HOLD = 5200;
-
-    function build() {
-      var f = fitCanvas(canvas); ctx = f.ctx; w = f.w; h = f.h; dpr = f.dpr;
-      var count = Math.round(clamp(w * h / 150, 950, 2300));
-      targets = SHAPES.map(function (sh) { return sampleShape(sh, w, h, count); });
-      if (particles.length !== count) {
-        particles = [];
-        for (var i = 0; i < count; i++) {
-          particles.push({ x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, tx: 0, ty: 0, mix: 0, accent: false,
-            s: Math.random() < 0.12 ? 1.9 : 1.15, a: 0.45 + Math.random() * 0.55, seed: Math.random() * 1000 });
-        }
-        free = [];
-        for (var f2 = 0, amb = Math.round(count * 0.14); f2 < amb; f2++) {
-          free.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.12, vy: -0.05 - Math.random() * 0.14, a: 0.12 + Math.random() * 0.3, s: Math.random() < 0.2 ? 1.6 : 1 });
-        }
-      }
-      assign(shapeAt, false);
-      if (reduceMotion) particles.forEach(function (p) { p.x = p.tx; p.y = p.ty; p.mix = p.accent ? 1 : 0; });
-      draw();
-    }
-
-    function assign(k, kick) {
-      var t = targets[k];
-      if (!t || !t.length) return;
-      particles.forEach(function (p, i) {
-        p.tx = t[i].x; p.ty = t[i].y; p.accent = t[i].accent;
-        if (kick) { p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; }
-      });
-      if (!label) return;
-      label.style.opacity = 0;
-      setTimeout(function () {
-        label.textContent = SHAPES[k].label;
-        index.textContent = String(k + 1).padStart(2, '0');
-        label.style.opacity = 1;
-      }, kick ? 260 : 0);
-    }
-
-    function step(now) {
-      if (now - lastSwitch > HOLD) { lastSwitch = now; shapeAt = (shapeAt + 1) % SHAPES.length; assign(shapeAt, true); }
-      var t = now * 0.001;
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        var tx = p.tx + Math.sin(t * 1.3 + p.seed) * 1.4, ty = p.ty + Math.cos(t * 1.1 + p.seed) * 1.4;
-        p.vx += (tx - p.x) * 0.014; p.vy += (ty - p.y) * 0.014;
-        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < 6400) { var f = (1 - d2 / 6400) * 2.2, d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
-        p.vx *= 0.86; p.vy *= 0.86;
-        p.x += p.vx; p.y += p.vy;
-        p.mix += ((p.accent ? 1 : 0) - p.mix) * 0.06;
-      }
-      for (var j = 0; j < free.length; j++) {
-        var q = free[j];
-        q.x += q.vx; q.y += q.vy;
-        if (q.y < -4) { q.y = h + 4; q.x = Math.random() * w; }
-        if (q.x < -4) q.x = w + 4; else if (q.x > w + 4) q.x = -4;
-      }
-    }
-
-    // Un punto oscuro sobre fondo claro se ve más chico y borroso que uno claro sobre negro.
-    // En el tema claro los puntos van más grandes, casi opacos y alineados a los píxeles
-    // de la pantalla (sin bordes suavizados), y el polvo suelto se aclara para no ensuciar la figura.
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      var light = !palette.dark;
-      var grow = light ? 0.6 : 0, accentBoost = light ? 0.8 : 0.7;
-      var solid = light ? 0.45 : 0, dust = light ? 0.45 : 1;
-      var px = light ? function (v) { return Math.round(v * dpr) / dpr; } : function (v) { return v; };
-      var size = light ? function (v) { return Math.max(1, Math.round(v * dpr)) / dpr; } : px;
-      ctx.fillStyle = 'rgb(' + palette['p-base'] + ')';
-      for (var j = 0; j < free.length; j++) { var q = free[j]; ctx.globalAlpha = q.a * dust; ctx.fillRect(q.x, q.y, q.s, q.s); }
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        if (p.mix < 0.98) { var ps = size(p.s + grow); ctx.globalAlpha = Math.min(1, p.a + solid) * (1 - p.mix); ctx.fillRect(px(p.x), px(p.y), ps, ps); }
-      }
-      ctx.fillStyle = 'rgb(' + palette['p-accent'] + ')';
-      for (var k = 0; k < particles.length; k++) {
-        var r = particles[k];
-        if (r.mix > 0.02) { var rs = size(r.s + accentBoost); ctx.globalAlpha = Math.min(1, (r.a + solid) * r.mix * 1.25); ctx.fillRect(px(r.x), px(r.y), rs, rs); }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop(now) { step(now); draw(); raf = requestAnimationFrame(loop); }
-    function start() { if (running || reduceMotion) return; running = true; lastSwitch = performance.now(); raf = requestAnimationFrame(loop); }
-    function stop() { running = false; cancelAnimationFrame(raf); }
-
-    build();
-    var heroVisible = false;
-    whenVisible(canvas, function (vis) { heroVisible = vis; vis ? start() : stop(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (heroVisible) start(); });
-    document.addEventListener('qontrol:theme', function () { if (!running) draw(); });
-    // En celular la barra de direcciones cambia la altura al bajar: solo reconstruir si cambia el tamaño real.
-    var rt = 0, lastW = canvas.clientWidth, lastH = canvas.clientHeight;
-    window.addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(function () {
-        if (canvas.clientWidth === lastW && canvas.clientHeight === lastH) return;
-        lastW = canvas.clientWidth; lastH = canvas.clientHeight; build();
-      }, 180);
-    });
-    if (finePointer) {
-      canvas.parentElement.addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-      canvas.parentElement.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
-    }
-  }
-
   /* ---------- PC: la pantalla escala para caber en cualquier ancho ---------- */
   function initMonitor() {
-    var screen = $('#monitorScreen'), ui = $('#monitorUi'), stage = $('.stage'), monitor = $('#monitor');
+    var screen = $('#monitorScreen'), ui = $('#monitorUi');
     if (!screen || !ui) return;
     var DESIGN_W = 1120;
     function fit() {
@@ -381,176 +121,6 @@
     else window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-    // Se endereza al entrar en pantalla (solo escritorio)
-    if (reduceMotion) return;
-    var desktop = window.matchMedia('(min-width: 861px)');
-    var ticking = false;
-    function update() {
-      ticking = false;
-      if (!desktop.matches) { monitor.style.removeProperty('--tilt'); monitor.style.removeProperty('--lift'); return; }
-      var r = stage.getBoundingClientRect(), vh = window.innerHeight;
-      var e = 1 - Math.pow(1 - clamp((vh - r.top) / (vh * 0.9), 0, 1), 3);
-      monitor.style.setProperty('--tilt', (16 * (1 - e)).toFixed(2) + 'deg');
-      monitor.style.setProperty('--lift', (60 * (1 - e)).toFixed(1) + 'px');
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
-  /* ---------- Pantalla del sistema: se enciende al verla y cuenta un día real ----------
-     Solo se mueve cuando de verdad se está viendo: al menos la mitad de la pantalla (o de lo
-     que se ve con zoom de pellizco) dentro de lo visible y con la pestaña activa; si no, se
-     pausa y al volver sigue donde iba. Siempre hay cuatro filas, así que nada cambia de tamaño
-     mientras alguien lee. Con «reducir movimiento» queda la imagen fija. */
-  function initScreenLive() {
-    var ui = $('#monitorUi'), screen = $('#monitorScreen');
-    if (!ui || !screen || reduceMotion || !('IntersectionObserver' in window)) return;
-    var table = $('.ui__table', ui), kpis = $$('.ui__kpis b', ui), bars = $$('.ui__bars i', ui), alerts = $$('.ui__alert', ui);
-    var rows = function () { return $$('.ui__row:not(.ui__row--head)', table); };
-    if (kpis.length !== 4 || !bars.length || alerts.length < 2 || rows().length !== 4) return;
-
-    // Órdenes hoy, pendientes, ingresos y resultados listos
-    var vals = [24, 7, 4200, 18];
-    var fmt = function (i, v) { v = Math.round(v); return i === 2 ? 'Q' + v.toLocaleString('en-US') : String(v); };
-    var PILL = { 'Pago': 'pill', 'Muestra': 'pill pill--wait', 'En proceso': 'pill', 'Validado': 'pill pill--ok' };
-    var NEXT = { 'Pago': 'Muestra', 'Muestra': 'En proceso', 'En proceso': 'Validado' };
-    // Órdenes que van llegando (datos de ejemplo) y lo que cuesta cada estudio
-    var ARRIVALS = [
-      ['Sofía Herrera', 'Hemograma completo', 75], ['Jorge Ramírez', 'Examen general de orina', 40],
-      ['Lucía Méndez', 'Perfil hepático', 225], ['Diego Castillo', 'Hemoglobina glicosilada', 150],
-      ['Andrea Morales', 'Prueba de embarazo', 60], ['Fernando Rosales', 'Creatinina y BUN', 90],
-      ['Gabriela Pineda', 'Perfil lipídico', 150], ['Roberto Aguilar', 'Urocultivo', 180]
-    ];
-    [225, 30, 350, 400].forEach(function (price, i) { rows()[i]._price = price; });
-    var seq = 850, arrived = 0, toValidate = 2, today = parseFloat(bars[bars.length - 1].style.getPropertyValue('--h')) || 54;
-    var alertText = document.createElement('span');
-    alertText.textContent = alerts[1].lastChild.textContent.trim();
-    alerts[1].replaceChild(alertText, alerts[1].lastChild);
-
-    function flash(el) {
-      el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash');
-      clearTimeout(el._flash); el._flash = setTimeout(function () { el.classList.remove('is-flash'); }, 1400);
-    }
-    // Relevo suave: el texto anterior sube y se va, el nuevo entra desde abajo
-    function swap(el, text, cls) {
-      el.classList.add('is-leaving');
-      setTimeout(function () {
-        el.textContent = text;
-        if (cls) el.className = cls;
-        el.classList.remove('is-leaving'); el.classList.add('is-arriving');
-        void el.offsetWidth;
-        el.classList.remove('is-arriving');
-      }, 240);
-    }
-    function setKpi(i, v, quiet) { vals[i] = v; swap(kpis[i], fmt(i, v)); if (!quiet) flash(kpis[i].parentNode); }
-    function setAlert(n) { toValidate = n; swap(alertText, n === 1 ? '1 resultado pendiente de validar' : n + ' resultados pendientes de validar'); }
-    function byState(state) { return rows().filter(function (r) { return r.lastElementChild.textContent === state; })[0]; }
-
-    // Una orden avanza un paso: Pago → Muestra → En proceso → Validado
-    function advance(row) {
-      if (!row) return;
-      var pill = row.lastElementChild, to = NEXT[pill.textContent];
-      if (!to) return;
-      swap(pill, to, PILL[to]);
-      setTimeout(function () { flash(pill); }, 260);
-      setTimeout(function () {
-        if (to === 'Validado') { setKpi(3, vals[3] + 1); setKpi(1, vals[1] - 1, true); setAlert(toValidate - 1); }
-        else if (to === 'En proceso') setAlert(toValidate + 1);
-        else {
-          setKpi(2, vals[2] + (row._price || 0));
-          today = Math.min(today + 3, 92);
-          bars[bars.length - 1].style.setProperty('--h', today + '%');
-        }
-      }, 380);
-    }
-    // Llega una orden nueva al final; la más antigua se despide y las demás suben un lugar
-    function newOrder() {
-      var list = rows(), old = list[0], d = ARRIVALS[arrived++ % ARRIVALS.length];
-      old.classList.add('is-gone');
-      setTimeout(function () {
-        var tops = list.map(function (r) { return r.offsetTop; });
-        var row = document.createElement('div');
-        row.className = 'ui__row is-entering';
-        row.innerHTML = '<span></span><span></span><span></span><em class="pill">Pago</em>';
-        row.children[0].textContent = 'OT-' + String(++seq).padStart(4, '0');
-        row.children[1].textContent = d[0];
-        row.children[2].textContent = d[1];
-        row._price = d[2];
-        old.remove(); table.appendChild(row);
-        list.slice(1).forEach(function (r, i) { r.style.transition = 'none'; r.style.transform = 'translateY(' + (tops[i + 1] - r.offsetTop) + 'px)'; });
-        void table.offsetWidth;
-        list.slice(1).forEach(function (r) { r.style.transition = ''; r.style.transform = ''; });
-        row.classList.remove('is-entering'); row.classList.add('is-fresh');
-        setTimeout(function () { row.classList.remove('is-fresh'); }, 1600);
-        setKpi(0, vals[0] + 1); setKpi(1, vals[1] + 1, true);
-      }, 380);
-    }
-    // Un ciclo deja la tabla como empezó, con todo un paso más adelante
-    var STEPS = [
-      newOrder,
-      function () { advance(byState('En proceso')); },
-      function () { advance(byState('Muestra')); },
-      function () { advance(byState('Pago')); }
-    ];
-    var on = false, live = false, step = 0, timer = 0, raf = 0;
-    function tick() {
-      if (!live) return;
-      STEPS[step++ % STEPS.length]();
-      timer = setTimeout(tick, 5200);
-    }
-    function play(delay) { live = true; clearTimeout(timer); timer = setTimeout(tick, delay); }
-    function pause() { live = false; clearTimeout(timer); }
-
-    // Encendido: las filas aparecen, las barras crecen y los números suben desde cero
-    function powerOn() {
-      on = true;
-      var staged = [];
-      rows().forEach(function (r, i) { staged.push([r, 120 + i * 90]); });
-      bars.forEach(function (b, i) { staged.push([b, 200 + i * 60]); });
-      alerts.forEach(function (a, i) { staged.push([a, 650 + i * 140]); });
-      staged.forEach(function (s) { s[0].style.transitionDelay = s[1] + 'ms'; });
-      ui.classList.remove('is-off');
-      kpis.forEach(function (el, i) {
-        var t0 = performance.now() + i * 90;
-        (function count(now) {
-          var t = clamp((now - t0) / 1300, 0, 1);
-          el.textContent = fmt(i, vals[i] * (1 - Math.pow(1 - t, 3)));
-          if (t < 1) requestAnimationFrame(count);
-        })(performance.now());
-      });
-      setTimeout(function () { staged.forEach(function (s) { s[0].style.transitionDelay = ''; }); }, 2200);
-    }
-
-    // Cuánto de la pantalla se ve de verdad, contra lo visible (incluye el zoom de pellizco)
-    function seen() {
-      var r = screen.getBoundingClientRect(), vv = window.visualViewport;
-      var vx = vv ? vv.offsetLeft : 0, vy = vv ? vv.offsetTop : 0;
-      var vw = vv ? vv.width : window.innerWidth, vh = vv ? vv.height : window.innerHeight;
-      var w = Math.min(r.right, vx + vw) - Math.max(r.left, vx), h = Math.min(r.bottom, vy + vh) - Math.max(r.top, vy);
-      if (w <= 0 || h <= 0 || !r.width || !r.height) return 0;
-      return (w * h) / Math.min(r.width * r.height, vw * vh);
-    }
-    function check() {
-      raf = 0;
-      var ratio = document.hidden ? 0 : seen();
-      if (!on) { if (ratio >= 0.6) { powerOn(); play(3400); } return; }
-      if (ratio >= 0.35 && !live) play(1800);
-      else if (ratio < 0.35 && live) pause();
-    }
-    function queue() { if (!raf) raf = requestAnimationFrame(check); }
-
-    ui.classList.add('is-off');
-    kpis.forEach(function (el, i) { el.textContent = fmt(i, 0); });
-    new IntersectionObserver(queue, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(screen);
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('scroll', queue);
-      window.visualViewport.addEventListener('resize', queue);
-    }
-    // Sin requestAnimationFrame: en una pestaña oculta no corre y la pausa no llegaría
-    document.addEventListener('visibilitychange', check);
   }
 
   /* ---------- Pestañas por área ---------- */
@@ -578,10 +148,10 @@
       }
     }
     function syncPause() { list.classList.toggle('is-paused', !visible || hovering); }
-    var auto = !reduceMotion;
+    var auto = false;
     function stopAuto() { auto = false; list.classList.add('is-static'); }
 
-    if (reduceMotion) list.classList.add('is-static');
+    list.classList.add('is-static');
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { stopAuto(); select(i); });
       $('.tabs__bar', t).addEventListener('animationend', function () { if (auto) select(current + 1); });
@@ -601,27 +171,6 @@
     // Tarjetas de producto y enlaces del pie abren su pestaña
     $$('[data-open-tab]').forEach(function (a) {
       a.addEventListener('click', function () { stopAuto(); select(+a.dataset.openTab); });
-    });
-  }
-
-  /* ---------- Cifras que se turnan ---------- */
-  function initStats() {
-    var row = $('#statsRow');
-    if (!row) return;
-    var stats = $$('.stat', row), i = 0, timer = 0, visible = false;
-    function set(k) {
-      i = k;
-      stats.forEach(function (s, n) { s.classList.toggle('is-active', n === k); });
-      row.style.setProperty('--seg', k);
-    }
-    function play() { clearInterval(timer); if (!reduceMotion && visible) timer = setInterval(function () { set((i + 1) % stats.length); }, 3200); }
-    stats.forEach(function (s, n) {
-      s.addEventListener('pointerenter', function () { set(n); clearInterval(timer); });
-      s.addEventListener('pointerleave', play);
-    });
-    whenVisible(row, function (vis) {
-      visible = vis; play();
-      if (vis) $$('[data-count]', row).forEach(function (el) { countUp(el, 1800); });
     });
   }
 
@@ -1032,15 +581,15 @@
       var also = inSys.filter(function (x) { return x.m[0] !== sys.area; });
       var tiles = own.map(function (x) {
         return '<button type="button" class="tile" data-index="' + x.i + '"><strong>' + x.m[1] + '</strong>' +
-          '<span class="tile__desc">' + x.m[2] + '</span><span class="arrow" aria-hidden="true">→</span></button>';
+          '<span class="tile__desc">' + x.m[2] + '</span></button>';
       }).join('');
       var alsoHtml = sys.key === 'hosp'
         ? '<div class="system__also"><span>En su operación completa, además incluye todo lo de</span><div class="system__chips">' +
-            ['lab', 'clinic', 'farm'].map(function (k) { return '<a class="chip-link" href="#sys-' + k + '" data-open-system="' + k + '">' + name(k) + ' <span aria-hidden="true">→</span></a>'; }).join('') + '</div></div>'
+            ['lab', 'clinic', 'farm'].map(function (k) { return '<a class="chip-link" href="#sys-' + k + '" data-open-system="' + k + '">' + name(k) + '</a>'; }).join('') + '</div></div>'
         : '<div class="system__also"><span>También incluye</span><div class="system__chips">' +
             also.map(function (x) { return '<button type="button" class="chip-mod" data-index="' + x.i + '">' + x.m[1] + '</button>'; }).join('') + '</div></div>';
       return '<details class="system" id="sys-' + sys.key + '" data-system="' + sys.key + '">' +
-        '<summary><span class="system__name"><small>' + sys.for + '</small><strong class="pw">' + pw(sys.key) + '</strong></span>' +
+        '<summary><span class="system__name"><strong class="pw">' + pw(sys.key) + '</strong><small>' + sys.for + '</small></span>' +
         '<span class="system__count">' + inSys.length + ' módulos</span><span class="system__chev" aria-hidden="true"></span></summary>' +
         '<div class="system__body"><p class="system__lead">' + sys.lead + '</p><div class="system__grid">' + tiles + '</div>' + alsoHtml + '</div></details>';
     }).join('');
@@ -1048,7 +597,7 @@
     var all = $$('.system', box);
     var EASE = 'cubic-bezier(.22,1,.36,1)';
 
-    // Apertura suave: el panel crece con fundido y las tarjetas aparecen en cascada.
+    // Apertura: el panel crece; el contenido no entra en cascada.
     function animateOpen(d, done) {
       if (d.open) { if (done) done(); return; }
       d.open = true;
@@ -1058,10 +607,6 @@
       body.style.overflow = 'hidden';
       var a = body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 720, easing: EASE });
       a.onfinish = a.oncancel = function () { body.style.overflow = ''; if (done) done(); };
-      $$('.tile, .chip-mod, .chip-link, .system__lead, .system__also > span', body).forEach(function (el, i) {
-        el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 560, delay: 140 + i * 45, easing: EASE, fill: 'backwards' });
-      });
     }
     function animateClose(d) {
       if (!d.open) return;
@@ -1079,31 +624,6 @@
       });
     });
 
-    // Al bajar, los sistemas se abren de uno en uno y en orden: primero QontrolHosp, luego
-    // QontroLab, QontrolClinic y QontrolFarm. El siguiente espera a que el anterior termine de
-    // abrirse y a que su título llegue a la parte baja de la pantalla. Nunca se cierran solos,
-    // así lo que estás leyendo no salta.
-    var busy = false, ticking = false;
-    function inZone(d) { var r = d.getBoundingClientRect(); return r.top < window.innerHeight * 0.72 && r.bottom > 0; }
-    function advance() {
-      ticking = false;
-      if (busy) return;
-      for (var i = 0; i < all.length; i++) {
-        var d = all[i];
-        if (d.dataset.touched) continue;
-        if (inZone(d)) {
-          d.dataset.touched = '1';
-          busy = true;
-          animateOpen(d, function () { busy = false; setTimeout(advance, 160); });
-        }
-        return;
-      }
-      window.removeEventListener('scroll', onScroll);
-    }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(advance); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    advance();
-
     function openSystem(k, scroll) {
       var t = $('#sys-' + k);
       if (!t) return;
@@ -1117,7 +637,7 @@
       var item = e.target.closest('[data-index]');
       if (!item || !sheet || typeof sheet.showModal !== 'function') return;
       var m = MODULES[+item.dataset.index];
-      $('#sheetArea').textContent = AREAS[m[0]] + ' · ' + m[4].map(name).join(', ');
+      $('#sheetArea').textContent = AREAS[m[0]] + ', en ' + m[4].map(name).join(', ');
       $('#sheetTitle').textContent = m[1];
       $('#sheetText').textContent = m[3];
       sheet.showModal();
@@ -1194,43 +714,6 @@
     update();
   }
 
-  /* ---------- Implementación: los pasos se encienden al bajar ---------- */
-  function initImpl() {
-    var list = $('#implSteps');
-    if (!list) return;
-    var items = $$('li', list);
-    list.classList.add('is-live');
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var line = window.innerHeight * 0.6, reached = -1;
-      items.forEach(function (li, i) { if (li.getBoundingClientRect().top < line) reached = i; });
-      if (reduceMotion) reached = items.length - 1;
-      items.forEach(function (li, i) { li.classList.toggle('is-on', i <= reached); });
-      var r = list.getBoundingClientRect();
-      var p = reduceMotion ? 1 : clamp((line - r.top) / r.height, 0, 1);
-      list.style.setProperty('--p', p.toFixed(3));
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
-  /* ---------- Línea del flujo ---------- */
-  function initFlow() {
-    var steps = $('#flowSteps');
-    if (!steps) return;
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var r = steps.getBoundingClientRect(), vh = window.innerHeight;
-      var p = reduceMotion ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.25), 0, 1);
-      steps.style.setProperty('--p', p.toFixed(3));
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
-  }
-
   /* ---------- Pulso de ECG bajo el titular ----------
      Un solo trazo (línea + latido + línea) a la medida real del ancho,
      así la luz lo recorre entero a velocidad constante, sin cortes. */
@@ -1251,7 +734,7 @@
       paths.slice(1).forEach(function (p) {
         p.style.strokeDasharray = dash + ' ' + (len + dash);
         anims.push(p.animate([{ strokeDashoffset: dash }, { strokeDashoffset: -len }],
-          { duration: Math.max(2600, len / 0.26), iterations: Infinity, easing: 'linear' }));
+          { duration: Math.max(2600, len / 0.26), iterations: 1, easing: 'ease-in-out', fill: 'forwards' }));
       });
       host.classList.add('is-live');
     }
@@ -1259,10 +742,38 @@
     build();
   }
 
+  /* ---------- Un momento del día bajo el titular ----------
+     El único movimiento de la página: cada pocos segundos cambia la hora y lo
+     que pasa en ella, con un fundido corto. Con «reducir movimiento» se queda fijo. */
+  function initMoment() {
+    var timeEl = $('#momentTime'), textEl = $('#momentText');
+    if (!timeEl || !textEl || reduceMotion) return;
+    var box = timeEl.parentNode, i = 0, timer = 0;
+    var M = [
+      ['07:35', 'Recepción registra a la paciente una sola vez.'],
+      ['09:15', 'El analizador entrega el resultado; nadie lo copia.'],
+      ['09:31', 'La química valida el resultado.'],
+      ['09:32', 'La paciente ya lo ve en su portal.'],
+      ['14:10', 'Rayos X se carga solo a la cuenta de la habitación 204.'],
+      ['18:00', 'El corte de caja cuadra con las facturas FEL del día.']
+    ];
+    function next() {
+      i = (i + 1) % M.length;
+      box.classList.add('is-out');
+      setTimeout(function () {
+        timeEl.textContent = M[i][0]; textEl.textContent = M[i][1];
+        box.classList.remove('is-out');
+      }, 450);
+    }
+    function start() { stop(); timer = setInterval(next, 4200); }
+    function stop() { clearInterval(timer); }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    i = 2; start();
+  }
+
   function boot() {
     // Primero lo que hace visible el contenido; cada parte aislada para que un fallo no apague las demás.
-    [initReveal, initTheme, initNav, initPulse, initHeroParticles, initMonitor, initScreenLive, initTabs, initStats,
-     initNetwork, initModules, initCalc, initFlow, initImpl].forEach(function (init) {
+    [initTheme, initNav, initMoment, initModules, initCalc].forEach(function (init) {
       try { init(); } catch (e) { if (window.console) console.error(e); }
     });
   }
