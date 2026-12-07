@@ -1,0 +1,15 @@
+{
+  "name": "webqontrolab",
+  "private": true,
+  "description": "Build de publicación: copia el sitio a dist/ sin comentarios, sin sourcemaps y sin console.log/info/debug.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-dist.mjs"
+  },
+  "devDependencies": {
+    "csso": "5.0.5",
+    "html-minifier-terser": "7.2.0",
+    "terser": "5.51.4"
+  }
+}

@@ -1,0 +1,4 @@
+# Las páginas señuelo no deben aparecer en Google.
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
