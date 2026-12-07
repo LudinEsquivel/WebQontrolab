@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261207-b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261207-c">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -53,7 +53,7 @@
     <div class="nav__bar">
       <a class="brand" href="#top" aria-label="Qontrol, inicio"><img class="brand__q" src="assets/img/q.svg" alt="" width="20" height="20"><span>ontrol</span></a>
       <nav class="nav__links" aria-label="Principal">
-        <a href="#soluciones">Soluciones</a>
+        <a href="#momentos">Soluciones</a>
         <a href="#dia">Cómo funciona</a>
         <a href="#beneficios">Beneficios</a>
         <a href="#modulos">Módulos</a>
@@ -73,7 +73,7 @@
       </button>
     </div>
     <div class="nav__menu" id="mobileMenu" hidden>
-      <a href="#soluciones">Soluciones</a>
+      <a href="#momentos">Soluciones</a>
       <a href="#dia">Cómo funciona</a>
       <a href="#beneficios">Beneficios</a>
       <a href="#modulos">Módulos</a>
@@ -89,230 +89,82 @@
   <main id="contenido">
     <!-- Inicio -->
     <section class="hero" id="top">
-      <div class="hero__copy">
-        <h1>El sistema donde tu hospital y tu laboratorio trabajan juntos.</h1>
-        <p class="hero__lead">Recepción registra al paciente una vez. El analizador manda el resultado, el químico lo valida y el PDF queda listo para entregar, con el cargo ya puesto en la cuenta y la factura FEL al cobrar.</p>
-        <div class="hero__do">
-          <a class="btn btn--lg" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20una%20demo%20de%20Qontrol" target="_blank" rel="noreferrer">Pedir una demostración</a>
-          <a class="link" href="#dia">Ver cómo es un día con Qontrol</a>
-        </div>
-        <p class="hero__who">Para hospitales, sanatorios, laboratorios clínicos, clínicas y farmacias. Funciona en el navegador; solo se instala algo si conectas equipos de laboratorio.</p>
-      </div>
-
-      <figure class="hero__doc">
-        <article class="paper paper--tilt" aria-label="Ejemplo de informe de resultados">
-          <div class="paper__head">
-            <div class="paper__title">Laboratorio Clínico de ejemplo<small>Informe de resultados</small></div>
-            <div class="paper__id">OT-0847<br>Validado 09:31</div>
+      <h1>El paciente llega una vez. Lo demás ya está conectado.</h1>
+      <div class="hero__foot">
+        <p class="hero__lead">Qontrol es el sistema para hospitales, sanatorios, laboratorios clínicos, clínicas y farmacias. Recepción, laboratorio, farmacia y caja trabajan sobre los mismos datos, así nadie vuelve a escribir lo que otro ya registró.</p>
+        <div class="hero__side">
+          <p class="moment" aria-live="off"><time id="momentTime">09:31</time> <span id="momentText">La química valida el resultado.</span></p>
+          <div class="hero__do">
+            <a class="btn btn--lg" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20una%20demo%20de%20Qontrol" target="_blank" rel="noreferrer">Pedir una demostración</a>
+            <a class="link" href="#momentos">Qué cambia en tu día</a>
           </div>
-          <dl class="paper__meta">
-            <dt>Paciente</dt><dd>Ana Martínez</dd>
-            <dt>Médico</dt><dd>Dr. Andrés Morales</dd>
-            <dt>Muestra</dt><dd>Sangre venosa, 07:42</dd>
-          </dl>
-          <table class="paper__table">
-            <thead><tr><th>Prueba</th><th>Resultado</th><th>Referencia</th></tr></thead>
-            <tbody>
-              <tr><td>Hemoglobina</td><td>14.2 g/dL</td><td>12.0–16.0</td></tr>
-              <tr><td>Glucosa en ayunas</td><td>91 mg/dL</td><td>70–100</td></tr>
-              <tr><td>Colesterol total</td><td>178 mg/dL</td><td>&lt; 200</td></tr>
-              <tr class="is-high"><td>Triglicéridos</td><td>162 mg/dL</td><td>&lt; 150</td></tr>
-            </tbody>
-          </table>
-          <div class="paper__sign"><div><b>M. López</b>Química bióloga responsable</div><span>Página 1 de 1</span></div>
-        </article>
-        <figcaption class="caption">Así sale un informe de QontroLab, con tu logo y tus valores de referencia. Datos de ejemplo.</figcaption>
-      </figure>
+        </div>
+      </div>
     </section>
 
-    <!-- Soluciones -->
-    <section class="sec" id="soluciones">
-      <div class="sec__head">
-        <h2>Cuatro soluciones sobre la misma base.</h2>
-        <p>Empiezas con la que necesitas y creces a otra sin cambiar de sistema. Los datos del paciente, el catálogo y la caja son los mismos.</p>
-      </div>
-      <ul class="prods">
-        <li>
-          <h3 class="pw">Qontrol<b>Hosp</b></h3>
-          <p class="prods__for">Hospitales y sanatorios</p>
-          <p>Internamiento con censo de camas, enfermería y emergencia, quirófano, Rayos X, ultrasonidos y dietas de cocina. El laboratorio y la imagen se cargan a la cuenta del paciente internado.</p>
-          <a class="link" href="#areas" data-open-tab="0">Ver QontrolHosp</a>
-        </li>
-        <li>
-          <h3 class="pw">Qontro<b>Lab</b></h3>
-          <p class="prods__for">Laboratorios clínicos</p>
-          <p>Órdenes, toma de muestra, resultados validados y PDF. Equipos conectados con Synapse, control de calidad y envío a laboratorios de referencia.</p>
-          <a class="link" href="#areas" data-open-tab="1">Ver QontroLab</a>
-        </li>
-        <li>
-          <h3 class="pw">Qontrol<b>Clinic</b></h3>
-          <p class="prods__for">Clínicas médicas</p>
-          <p>Consultas, signos vitales, historia clínica, agenda, recetas y constancias.</p>
-          <a class="link" href="#areas" data-open-tab="2">Ver QontrolClinic</a>
-        </li>
-        <li>
-          <h3 class="pw">Qontrol<b>Farm</b></h3>
-          <p class="prods__for">Farmacias</p>
-          <p>Punto de venta, caja, recetas, inventario por lote y vencimiento, traslados entre tus farmacias, compras y proveedores.</p>
-          <a class="link" href="#areas" data-open-tab="3">Ver QontrolFarm</a>
-        </li>
-      </ul>
+    <!-- Momentos -->
+    <section class="sec moments" id="momentos">
+      <article class="mo" id="hosp">
+        <p class="mo__who">En el hospital</p>
+        <h2>El alta sale con la cuenta cerrada.</h2>
+        <div class="mo__body">
+          <p>Lo que el paciente usó durante su internamiento ya está en su cuenta: los exámenes de laboratorio, los Rayos X y los ultrasonidos. Nadie junta papeles al final; caja cobra y factura en el momento.</p>
+          <p class="mo__by"><span class="pw">Qontrol<b>Hosp</b></span> para hospitales y sanatorios. <a class="link" href="#modulos" data-filter-link="hosp">Qué incluye</a></p>
+        </div>
+      </article>
 
-      <aside class="edge" id="edge">
-        <div>
-          <h3 class="pw">Qontro<b>Lab</b> Edge</h3>
-          <p class="prods__for">Para laboratorios sin internet estable</p>
+      <article class="mo mo--right" id="lab">
+        <p class="mo__who">En el laboratorio</p>
+        <h2>El resultado no se copia a mano.</h2>
+        <div class="mo__body">
+          <p>El analizador lo entrega, tu química lo revisa y lo valida, y el informe sale con tu logo y tus valores de referencia. El paciente y su médico lo consultan desde su portal, sin llamar para preguntar si ya está.</p>
+          <p class="mo__by"><span class="pw">Qontro<b>Lab</b></span> para laboratorios clínicos. <a class="link" href="#modulos" data-filter-link="lab">Qué incluye</a></p>
         </div>
-        <div>
-          <p>Funciona dentro de tu laboratorio, en un equipo propio conectado a la red local. Tu sede sigue recibiendo pacientes, procesando, validando e imprimiendo resultados aunque se caiga el internet.</p>
-          <p class="small">Incluye pacientes, citas, órdenes y resultados, catálogo de exámenes, Synapse para equipos, inventario y reportes. Es solo para laboratorios: no está disponible para hospitales, sanatorios, clínicas ni farmacias, y no incluye caja ni facturación.</p>
-          <a class="link" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20QontroLab%20Edge" target="_blank" rel="noreferrer">Preguntar por QontroLab Edge</a>
+      </article>
+
+      <article class="mo" id="clinica">
+        <p class="mo__who">En la clínica</p>
+        <h2>La receta llega a la farmacia sin que nadie la vuelva a escribir.</h2>
+        <div class="mo__body">
+          <p>El médico atiende, anota signos vitales e historia clínica, y genera la receta y la constancia. Si tu farmacia o tu laboratorio también trabajan con Qontrol, lo que indicó ya está esperando allí.</p>
+          <p class="mo__by"><span class="pw">Qontrol<b>Clinic</b></span> para clínicas médicas. <a class="link" href="#modulos" data-filter-link="clinic">Qué incluye</a></p>
         </div>
-      </aside>
+      </article>
+
+      <article class="mo mo--right" id="farmacia">
+        <p class="mo__who">En la farmacia</p>
+        <h2>Sabes qué lote vence antes de que venza.</h2>
+        <div class="mo__body">
+          <p>Cada venta se descuenta del inventario por lote y vencimiento. Ves qué hay en cada una de tus farmacias, haces traslados entre ellas y registras las compras a tus proveedores.</p>
+          <p class="mo__by"><span class="pw">Qontrol<b>Farm</b></span> para farmacias. <a class="link" href="#modulos" data-filter-link="farm">Qué incluye</a></p>
+        </div>
+      </article>
+
+      <article class="mo" id="edge">
+        <p class="mo__who">Si se cae el internet</p>
+        <h2>El laboratorio sigue trabajando.</h2>
+        <div class="mo__body">
+          <p>QontroLab Edge funciona dentro de tu laboratorio, en un equipo propio conectado a la red local. Tu sede sigue recibiendo pacientes, procesando, validando e imprimiendo resultados aunque se caiga el internet.</p>
+          <p class="small">Es solo para laboratorios: no está disponible para hospitales, sanatorios, clínicas ni farmacias, y no incluye caja ni facturación.</p>
+          <p class="mo__by"><span class="pw">Qontro<b>Lab</b> Edge</span> <a class="link" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20QontroLab%20Edge" target="_blank" rel="noreferrer">Preguntar por Edge</a></p>
+        </div>
+      </article>
     </section>
 
     <!-- Un día -->
     <section class="sec" id="dia">
       <div class="sec__head">
         <h2>Una mañana en un laboratorio que usa Qontrol.</h2>
-        <p>Sin volver a escribir datos. Cada paso deja registro de quién lo hizo y a qué hora.</p>
+        <p>Cada paso deja registro de quién lo hizo y a qué hora.</p>
       </div>
       <ol class="day">
-        <li><time>07:35</time><h3>Llega la paciente</h3><p>Recepción la registra, elige el perfil lipídico y cobra. La orden OT-0847 ya existe.</p></li>
+        <li><time>07:35</time><h3>Llega la paciente</h3><p>Recepción la registra, elige el perfil lipídico y cobra. La orden ya existe.</p></li>
         <li><time>07:42</time><h3>Toma de muestra</h3><p>La orden pasa a muestra tomada y el laboratorio la ve en su lista de pendientes.</p></li>
         <li><time>09:15</time><h3>El analizador termina</h3><p>Synapse recibe los valores del equipo por ASTM o HL7 y los coloca en la orden. Nadie los copia a mano.</p></li>
-        <li><time>09:31</time><h3>La química valida</h3><p>Revisa los valores, ve el triglicérido fuera de rango y valida. El PDF sale con el formato del laboratorio.</p></li>
-        <li><time>09:32</time><h3>La paciente ya puede verlo</h3><p>El resultado aparece en su portal y en el del médico, sin llamadas para preguntar si ya está listo.</p></li>
+        <li><time>09:31</time><h3>La química valida</h3><p>Revisa los valores, ve el triglicérido fuera de rango y valida. El informe sale con el formato del laboratorio.</p></li>
+        <li><time>09:32</time><h3>La paciente ya puede verlo</h3><p>El resultado aparece en su portal y en el de su médico.</p></li>
       </ol>
       <p class="note">Horas de ejemplo. El recorrido es el que hace el sistema.</p>
-    </section>
-
-    <!-- Lo que ve cada área -->
-    <section class="sec" id="areas">
-      <div class="sec__head">
-        <h2>Lo que ve cada área.</h2>
-        <p>Cada solución trae sus propias pantallas y documentos. Estos son algunos, con datos de ejemplo.</p>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Soluciones de Qontrol">
-        <button role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true"><span class="tab__name">Qontrol<b>Hosp</b></span><i class="tabs__bar"></i></button>
-        <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1"><span class="tab__name">Qontro<b>Lab</b></span><i class="tabs__bar"></i></button>
-        <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tab__name">Qontrol<b>Clinic</b></span><i class="tabs__bar"></i></button>
-        <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="tab__name">Qontrol<b>Farm</b></span><i class="tabs__bar"></i></button>
-        <button role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="tab__name">Administración</span><i class="tabs__bar"></i></button>
-      </div>
-
-      <div class="areas__panels">
-        <div class="area is-active" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
-          <div class="area__doc">
-            <article class="paper">
-              <div class="paper__head"><div class="paper__title">Estado de cuenta<small>Internamiento, habitación 204</small></div><div class="paper__id">Activo</div></div>
-              <dl class="paper__meta"><dt>Paciente</dt><dd>María López</dd><dt>Médico tratante</dt><dd>Dr. Andrés Morales</dd><dt>Dieta</dt><dd>Blanda, enviada a cocina</dd></dl>
-              <table class="paper__table paper__table--money">
-                <thead><tr><th>Cargo</th><th>Monto</th></tr></thead>
-                <tbody>
-                  <tr><td>Laboratorio: hemograma</td><td>Q90.00</td></tr>
-                  <tr><td>Rayos X: tórax PA</td><td>Q250.00</td></tr>
-                  <tr><td>Ultrasonido abdominal</td><td>Q350.00</td></tr>
-                </tbody>
-                <tfoot><tr><td>Total a la fecha</td><td>Q690.00</td></tr></tfoot>
-              </table>
-            </article>
-          </div>
-          <div class="area__copy">
-            <h3 class="pw">Qontrol<b>Hosp</b></h3>
-            <p>Internamiento con censo de camas, médico tratante y la cuenta de cada paciente. Enfermería y emergencia con sus propias pantallas, quirófano, Rayos X, ultrasonidos y dietas de cocina. El laboratorio y la imagen se cargan directo a la cuenta del internamiento.</p>
-            <p class="tags">Internamiento, enfermería y emergencia, quirófano, Rayos X, ultrasonidos, cocina e historia clínica.</p>
-            <a class="link" href="#modulos" data-filter-link="hosp">Ver los módulos de QontrolHosp</a>
-          </div>
-        </div>
-
-        <div class="area" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
-          <div class="area__doc">
-            <article class="paper">
-              <div class="paper__head"><div class="paper__title">Lista de trabajo<small>Química, turno de mañana</small></div><div class="paper__id">4 órdenes</div></div>
-              <table class="paper__table paper__table--list">
-                <thead><tr><th>Orden</th><th>Paciente</th><th>Estado</th></tr></thead>
-                <tbody>
-                  <tr><td>OT-0847</td><td>Ana Martínez</td><td>Validada</td></tr>
-                  <tr><td>OT-0848</td><td>Luis Pérez</td><td>Resultado del equipo</td></tr>
-                  <tr><td>OT-0849</td><td>María López</td><td>Muestra tomada</td></tr>
-                  <tr><td>OT-0850</td><td>Carlos Ruiz</td><td>Pendiente de pago</td></tr>
-                </tbody>
-              </table>
-              <p class="paper__foot">Resultados recibidos por Synapse desde el analizador.</p>
-            </article>
-          </div>
-          <div class="area__copy">
-            <h3 class="pw">Qontro<b>Lab</b></h3>
-            <p>Órdenes, toma de muestra, resultados validados y PDF con tu logo y los valores de referencia. Conecta tus analizadores con Synapse, lleva control de calidad y envía muestras a laboratorios de referencia.</p>
-            <p class="tags">Órdenes de trabajo, resultados, Synapse, control de calidad, laboratorios referentes y logística.</p>
-            <a class="link" href="#modulos" data-filter-link="lab">Ver los módulos de QontroLab</a>
-          </div>
-        </div>
-
-        <div class="area" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
-          <div class="area__doc">
-            <article class="paper">
-              <div class="paper__head"><div class="paper__title">Consulta médica<small>Ana Martínez</small></div><div class="paper__id">En curso</div></div>
-              <dl class="paper__meta paper__meta--vitals"><dt>Presión</dt><dd>120/80</dd><dt>Frecuencia cardiaca</dt><dd>72 lpm</dd><dt>Temperatura</dt><dd>36.6 °C</dd><dt>SpO₂</dt><dd>98%</dd></dl>
-              <p class="paper__rx"><b>Receta</b>Amoxicilina 500 mg, una cápsula cada 8 horas por 7 días.</p>
-              <p class="paper__foot">Receta y constancia generadas desde la consulta.</p>
-            </article>
-          </div>
-          <div class="area__copy">
-            <h3 class="pw">Qontrol<b>Clinic</b></h3>
-            <p>Consultas, signos vitales, historia clínica, recetas y constancias, con agenda y expediente del paciente. Si también usas farmacia o laboratorio en Qontrol, la receta llega a farmacia y los exámenes al laboratorio sin volver a escribirlos.</p>
-            <p class="tags">Consultas, historia clínica, citas y agenda, y catálogo de servicios.</p>
-            <a class="link" href="#modulos" data-filter-link="clinic">Ver los módulos de QontrolClinic</a>
-          </div>
-        </div>
-
-        <div class="area" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-          <div class="area__doc">
-            <article class="paper paper--ticket">
-              <div class="paper__head"><div class="paper__title">Venta No. 1042<small>Farmacia, caja 1</small></div><div class="paper__id">Pagada</div></div>
-              <table class="paper__table paper__table--money">
-                <tbody>
-                  <tr><td>Amoxicilina 500 mg × 2</td><td>Q48.00</td></tr>
-                  <tr><td>Ibuprofeno 400 mg × 1</td><td>Q22.00</td></tr>
-                  <tr><td>Suero oral × 3</td><td>Q55.50</td></tr>
-                </tbody>
-                <tfoot><tr><td>Total</td><td>Q125.50</td></tr></tfoot>
-              </table>
-              <p class="paper__foot">Descontado del inventario por lote.</p>
-            </article>
-          </div>
-          <div class="area__copy">
-            <h3 class="pw">Qontrol<b>Farm</b></h3>
-            <p>Punto de venta, caja, recetas, inventario por lote y vencimiento, traslados entre tus farmacias, catálogo, proveedores, compras y precios. Funciona de forma independiente o conectada con la clínica y la caja.</p>
-            <p class="tags">Farmacia y punto de venta, recetas, compras y proveedores, y traslados.</p>
-            <a class="link" href="#modulos" data-filter-link="farm">Ver los módulos de QontrolFarm</a>
-          </div>
-        </div>
-
-        <div class="area" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
-          <div class="area__doc">
-            <article class="paper">
-              <div class="paper__head"><div class="paper__title">Corte de caja<small>Semana del lunes al domingo</small></div><div class="paper__id">Sucursal Central</div></div>
-              <table class="paper__table paper__table--money">
-                <tbody>
-                  <tr><td>Laboratorio</td><td>Q4,980.00</td></tr>
-                  <tr><td>Consultas</td><td>Q2,150.00</td></tr>
-                  <tr><td>Farmacia</td><td>Q1,290.00</td></tr>
-                </tbody>
-                <tfoot><tr><td>Total de la semana</td><td>Q8,420.00</td></tr></tfoot>
-              </table>
-              <p class="paper__foot">Cada cobro con su factura FEL emitida desde la misma caja.</p>
-            </article>
-          </div>
-          <div class="area__copy">
-            <h3>Administración</h3>
-            <p>Caja y cortes, facturación electrónica FEL, contabilidad, reportes, médicos y comisiones, sucursales, usuarios y permisos. Para QontrolHosp, QontroLab y QontrolClinic; QontrolFarm trae su propia caja, reportes y usuarios.</p>
-            <p class="tags">Facturación FEL, contabilidad, reportes, médicos y comisiones, multisucursal, configuración y permisos.</p>
-            <a class="link" href="#modulos" data-filter-link="all">Ver todos los módulos</a>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Beneficios -->
@@ -443,7 +295,7 @@
         <p>Software para hospitales, laboratorios clínicos, clínicas y farmacias.</p>
       </div>
       <div class="footer__cols">
-        <div><p class="footer__h">Soluciones</p><a href="#areas" data-open-tab="0">QontrolHosp</a><a href="#areas" data-open-tab="1">QontroLab</a><a href="#areas" data-open-tab="2">QontrolClinic</a><a href="#areas" data-open-tab="3">QontrolFarm</a><a href="#edge">QontroLab Edge</a></div>
+        <div><p class="footer__h">Soluciones</p><a href="#hosp">QontrolHosp</a><a href="#lab">QontroLab</a><a href="#clinica">QontrolClinic</a><a href="#farmacia">QontrolFarm</a><a href="#edge">QontroLab Edge</a></div>
         <div><p class="footer__h">Producto</p><a href="#dia">Cómo funciona</a><a href="#beneficios">Beneficios</a><a href="#modulos">Módulos</a><a href="#implementacion">Implementación</a><a href="#preguntas">Preguntas</a></div>
         <div><p class="footer__h">Contacto</p><a href="https://wa.me/50230012345?text=Hola%2C%20quiero%20una%20demo%20de%20Qontrol" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://qontrolab.com/">Iniciar sesión</a></div>
       </div>
@@ -459,6 +311,6 @@
     <a class="btn" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20una%20demo%20de%20Qontrol" target="_blank" rel="noreferrer">Ver este módulo en una demostración</a>
   </dialog>
 
-  <script src="assets/js/site.js?v=20261207-b"></script>
+  <script src="assets/js/site.js?v=20261207-c"></script>
 </body>
 </html>

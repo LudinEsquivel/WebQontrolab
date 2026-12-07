@@ -87,7 +87,7 @@
         links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['soluciones', 'dia', 'beneficios', 'modulos', 'implementacion', 'preguntas'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['momentos', 'dia', 'beneficios', 'modulos', 'implementacion', 'preguntas'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   /* ---------- Utilidades de canvas ---------- */
@@ -742,9 +742,38 @@
     build();
   }
 
+  /* ---------- Un momento del día bajo el titular ----------
+     El único movimiento de la página: cada pocos segundos cambia la hora y lo
+     que pasa en ella, con un fundido corto. Con «reducir movimiento» se queda fijo. */
+  function initMoment() {
+    var timeEl = $('#momentTime'), textEl = $('#momentText');
+    if (!timeEl || !textEl || reduceMotion) return;
+    var box = timeEl.parentNode, i = 0, timer = 0;
+    var M = [
+      ['07:35', 'Recepción registra a la paciente una sola vez.'],
+      ['09:15', 'El analizador entrega el resultado; nadie lo copia.'],
+      ['09:31', 'La química valida el resultado.'],
+      ['09:32', 'La paciente ya lo ve en su portal.'],
+      ['14:10', 'Rayos X se carga solo a la cuenta de la habitación 204.'],
+      ['18:00', 'El corte de caja cuadra con las facturas FEL del día.']
+    ];
+    function next() {
+      i = (i + 1) % M.length;
+      box.classList.add('is-out');
+      setTimeout(function () {
+        timeEl.textContent = M[i][0]; textEl.textContent = M[i][1];
+        box.classList.remove('is-out');
+      }, 450);
+    }
+    function start() { stop(); timer = setInterval(next, 4200); }
+    function stop() { clearInterval(timer); }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    i = 2; start();
+  }
+
   function boot() {
     // Primero lo que hace visible el contenido; cada parte aislada para que un fallo no apague las demás.
-    [initTheme, initNav, initTabs, initModules, initCalc].forEach(function (init) {
+    [initTheme, initNav, initMoment, initModules, initCalc].forEach(function (init) {
       try { init(); } catch (e) { if (window.console) console.error(e); }
     });
   }
