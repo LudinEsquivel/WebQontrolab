@@ -26,7 +26,6 @@
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --brand:"Outfit","IBM Plex Sans",system-ui,sans-serif;
 
   --g:clamp(16px,4vw,56px);
   --sec:clamp(72px,10vw,144px);
@@ -76,8 +75,11 @@ main>section,.footer{max-width:var(--max);margin:0 auto;padding-left:var(--g);pa
 .nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.is-scrolled{border-bottom-color:var(--rule)}
 .nav__bar{max-width:var(--max);margin:0 auto;height:68px;padding:0 var(--g);display:flex;align-items:center;gap:32px}
-.brand{display:inline-flex;align-items:center;gap:1px;font:500 24px/1 var(--brand);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-.brand__q{width:20px;height:20px}
+.brand{display:inline-flex;align-items:center;text-decoration:none;--logo-ink:#111418;--logo-tail:#00A499}
+:root[data-theme="dark"] .brand{--logo-ink:#FFFFFF;--logo-tail:#2FC3B7}
+.brand__logo{height:26px;width:auto;aspect-ratio:446.61/100}
+.brand__ink{fill:var(--logo-ink)}
+.brand__tail{fill:var(--logo-tail)}
 .nav__links{display:flex;gap:26px;font-size:15px}
 .nav__links a{text-decoration:none;color:var(--body);padding:4px 0;border-bottom:1px solid transparent}
 .nav__links a:hover,.nav__links a.is-active{color:var(--ink);border-bottom-color:var(--ink)}
