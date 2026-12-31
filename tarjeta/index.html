@@ -51,12 +51,17 @@
       padding:calc(env(safe-area-inset-top,0px) + 28px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(24px,env(safe-area-inset-left,0px))}
     .bc__top{display:flex;align-items:center;justify-content:space-between}
     .bc__top .theme{margin-left:0}
-    .bc .hero__media{flex:1;min-height:300px;aspect-ratio:auto;margin:8px -24px 0}
-    .bc__line{margin:0 0 24px;font-family:var(--font-display);font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
-    .bc__line span{color:var(--muted-text)}
+    :root{--p-base:20,26,34;--p-accent:11,98,196;--p-ink:20,26,34;--p-node:10,132,255;--p-bg:255,255,255}
+    :root[data-theme="dark"]{--p-base:150,150,160;--p-accent:255,255,255;--p-ink:237,237,239;--p-node:255,255,255;--p-bg:14,15,17}
+    .bc__globe{position:relative;flex:1;min-height:300px;margin:8px -24px 0;overflow:hidden}
+    .bc__globe canvas{position:absolute;inset:0;width:100%;height:100%}
+    .bc__line{margin:0 0 24px;font-family:"Outfit",system-ui,sans-serif;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+    .bc__line span{color:var(--muted)}
     .bc__actions{display:grid;gap:10px}
-    .bc__actions .btn{justify-content:center;height:56px;font-size:16px;border-radius:12px}
-    .bc__foot{margin:20px 0 0;text-align:center;font-size:13px;color:var(--muted-text)}
+    .bc__actions .btn{display:flex;align-items:center;justify-content:center;height:56px;padding:0 18px;font-size:16px;border-radius:12px}
+    .bc__actions .btn--soft{background:var(--field);color:var(--ink)}
+    .bc__actions .btn--soft:hover{background:var(--rule)}
+    .bc__foot{margin:20px 0 0;text-align:center;font-size:13px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -68,14 +73,14 @@
         <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>
     </div>
-    <div class="hero__media media" aria-hidden="true"><canvas class="particles" id="networkCanvas"></canvas></div>
+    <div class="bc__globe" aria-hidden="true"><canvas id="networkCanvas"></canvas></div>
     <p class="bc__line">Software para salud. <span>Hospitales, laboratorios, clínicas y farmacias.</span></p>
     <div class="bc__actions">
-      <a class="btn btn--primary" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Qontrol." target="_blank" rel="noreferrer">WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://wa.me/50230012345?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Qontrol." target="_blank" rel="noreferrer">WhatsApp</a>
       <a class="btn btn--soft" href="../">Visitar la página</a>
     </div>
     <p class="bc__foot">qontrolab.site</p>
   </main>
-  <script src="../assets/js/site.js?v=20261207-f"></script>
+  <script src="../assets/js/site.js?v=20261231-a"></script>
 </body>
 </html>

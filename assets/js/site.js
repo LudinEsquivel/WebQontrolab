@@ -957,7 +957,7 @@
 
   function boot() {
     // Primero lo que hace visible el contenido; cada parte aislada para que un fallo no apague las demás.
-    [initTheme, initNav, initMoment, initArt, initModules, initCalc].forEach(function (init) {
+    [initTheme, initNav, initMoment, initArt, initNetwork, initModules, initCalc].forEach(function (init) {
       try { init(); } catch (e) { if (window.console) console.error(e); }
     });
   }
