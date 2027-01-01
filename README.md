@@ -19,6 +19,8 @@ lo que se publica sale de `npm run build` en `dist/`.
 - `assets/js/site.js` — interacciones y animaciones
 - `assets/img/` — íconos, marca e imagen para compartir
 - `assets/js/consola.js` — easter eggs de consola (`ayuda()`, `hackear()`, `contraseña`)
+- `assets/js/medicion.js` — Google Analytics y Microsoft Clarity con su aviso de cookies; los IDs van arriba del archivo y nada carga hasta que la persona acepta
+- `privacidad/` — privacidad y cookies, con el botón para cambiar la decisión
 - `beta/` — redirige a la página principal (enlace usado durante la versión de prueba)
 - `404.html` — página 404 real, seria
 - `.htaccess` — cabeceras de seguridad, UTF-8, bloqueo de archivos internos y rutas señuelo

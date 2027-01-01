@@ -254,6 +254,22 @@ main>section,.footer{max-width:var(--max);margin:0 auto;padding-left:var(--g);pa
 .sheet__close{position:absolute;right:14px;top:10px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer}
 .sheet__close:hover{color:var(--ink)}
 
+/* Aviso de cookies: los dos botones pesan igual */
+.aviso{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;max-width:440px;padding:18px 20px;background:var(--paper);color:var(--body);border:1px solid var(--rule-strong);border-radius:4px;font-size:15px;line-height:1.5}
+.aviso a{color:var(--ink);text-underline-offset:3px}
+.aviso__do{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.aviso__btn{font:500 15px/1.2 var(--sans);min-height:44px;padding:10px 12px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--paper);cursor:pointer}
+.aviso__btn:hover{background:var(--body)}
+
+/* Página de privacidad */
+.doc{max-width:720px;margin:0 auto;padding:clamp(40px,7vw,88px) var(--g) var(--sec)}
+.doc h1{font-size:clamp(36px,5vw,56px);line-height:1.06;margin-bottom:20px}
+.doc h2{font-size:24px;line-height:1.2;margin:40px 0 12px}
+.doc p+p,.doc ul+p{margin-top:14px}
+.doc ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px}
+.doc .aviso__btn{margin-top:18px;padding:10px 18px}
+.doc__foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule)}
+
 /* ---------- Tableta y celular ---------- */
 @media (max-width:1080px){
   .nav__links{display:none}
