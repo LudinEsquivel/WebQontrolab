@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var GA_ID = '';       // ID de medición de Google Analytics: G-XXXXXXXXXX
-  var CLARITY_ID = '';  // ID de proyecto de Microsoft Clarity
+  var GA_ID = 'G-BQQ81FQ500';       // ID de medición de Google Analytics: G-XXXXXXXXXX
+  var CLARITY_ID = '102aaze72ay';  // ID de proyecto de Microsoft Clarity
 
   var KEY = 'qontrol-medicion'; // 'si' | 'no'
   if (!/^(www\.)?qontrolab\.site$/.test(location.hostname)) return;
