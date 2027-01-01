@@ -20,7 +20,7 @@ const OUT = path.join(ROOT, 'dist');
 // Solo esto se publica. Notas internas, README, scripts y package.json se quedan fuera.
 const PUBLIC = [
   'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'humans.txt', 'passwords.txt',
-  '.htaccess', '.well-known', 'assets', 'beta', 'tarjeta', 'trampas'
+  '.htaccess', '.well-known', 'assets', 'beta', 'tarjeta', 'privacidad', 'trampas'
 ];
 
 // Archivos de easter eggs que sí deben llamar a console.log.
